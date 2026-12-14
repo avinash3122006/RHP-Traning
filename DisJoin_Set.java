@@ -5,8 +5,6 @@ public class DisJoin_Set {
         int n=sc.nextInt();
         int m=sc.nextInt();
         int []ldr=new int[n+1];
-        int []gcnt=new int[n+1];
-        int []ecnt=new int[n+1];
         List<int[]> elist=new ArrayList<>();
         for(int i=1;i<=n;i++){
             ldr[i]=i;
@@ -17,25 +15,11 @@ public class DisJoin_Set {
             elist.add(new int[]{lt,rt});
             join(ldr,lt,rt);
         }
-        for(int i=1;i<=n;i++){
-            gcnt[find(ldr,i)]++;
-        }for(int i=0;i<m;i++){
-            int ld=find(ldr,elist.get(i)[1]);
-            ecnt[ld]++;
-        }
-        /*Set<Integer> set=new HashSet<>();
+        Set<Integer> set=new HashSet<>();
         for(int i=1;i<=n;i++){
             set.add(find(ldr,i));
         }
-       // System.out.println(set.size());*/
-       long sum=0;
-       for(int i=1;i<=n;i++){
-        if(gcnt[i]>0){
-            long a=gcnt[i];
-            sum+=(a*(a-1))/2 - ecnt[i];
-        }
-       }
-       System.out.println(sum);
+        System.out.println(set.size());
         sc.close();
     }
     private static void join(int [] ldr,int lt,int rt){
