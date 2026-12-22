@@ -1,7 +1,7 @@
 import java.util.*;
 
 public class RabbitCarrot {
-    final static int[][]diff={{0,1},{0,-1},{-1,0},{1,0},{1,1},{-1,-1},{-1,1},{1,-1}};
+    final static int[][]diff={{0,1},{0,-1},{-1,0},{1,0}};
     public static void main(String[]args){
         Scanner sc=new Scanner(System.in);
         int R=sc.nextInt();
@@ -31,7 +31,7 @@ public class RabbitCarrot {
                  sc.close();
                  return;
             }
-            for(int k=0;k<8;k++){
+            for(int k=0;k<4;k++){
                 int ar=r+diff[k][0],ac=c+diff[k][1];
                 if( ar>=0 && ar<R && ac>=0 && ac<C  && !vis[ar][ac]&& (grid[ar][ac]=='0'|| grid[ar][ac]=='C')){
                     q.offer(new int[]{ar,ac,steps+1});
