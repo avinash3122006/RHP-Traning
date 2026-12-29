@@ -19,6 +19,7 @@ public class RabbitCarrot {
                     vis[i][j]=true;
                 }
             }
+            
         }
 
         while(!q.isEmpty()){
